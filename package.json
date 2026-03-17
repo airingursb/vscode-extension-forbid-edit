@@ -1,0 +1,59 @@
+{
+  "name": "forbid-edit",
+  "displayName": "Forbid Edit Challenge",
+  "description": "Disable VS Code editing to build the habit of using Claude Code",
+  "version": "0.0.1",
+  "publisher": "airing",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "forbid-edit",
+          "title": "Forbid Edit Challenge",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "forbid-edit": [
+        {
+          "type": "webview",
+          "id": "forbidEdit.sidebar",
+          "name": "Challenge"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "forbidEdit.quitChallenge",
+        "title": "Forbid Edit: Quit Challenge"
+      },
+      {
+        "command": "forbidEdit.startChallenge",
+        "title": "Forbid Edit: Start Challenge"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}
